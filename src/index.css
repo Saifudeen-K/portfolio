@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+
+@font-face {
+  font-family: "TeX Gyre Bonum";
+  src: url("/fonts/bonum-regular.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TeX Gyre Bonum";
+  src: url("/fonts/bonum-bold.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+@theme {
+  --color-bg: #ffffff;
+  --color-panel: #f3efe8;
+  --color-ink: #141414;
+  --color-muted: #5b5b5b;
+  --color-line: #e2ddd4;
+  --color-accent: #0f5c63;
+  --color-accent-dark: #0a3d42;
+  --color-accent-soft: #bfe3f5;
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-about: "TeX Gyre Bonum", "Bookman Old Style", Georgia, serif;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.fade-up { animation: fade-up 0.7s ease-out both; }
+.fade-up-2 { animation-delay: 0.15s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fade-up { animation: none; }
+}
